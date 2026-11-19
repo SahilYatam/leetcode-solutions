@@ -1,0 +1,26 @@
+# 153. Find Minimum in Rotated Sorted Array
+
+class Solution:
+    def findMin(self, nums: list[int]) -> int:
+        left = 0
+        right = len(nums) - 1
+
+        while left < right:
+            mid = left + (right - left) // 2
+
+            if nums[left] < nums[right]:
+                return nums[left]
+            elif nums[mid] > nums[right]:
+                left = mid + 1
+            elif nums[mid] < nums[right]:
+                right = mid
+
+        return nums[left]
+
+
+sol = Solution()
+
+print(sol.findMin([3, 4, 5, 1, 2])) # Output: 1
+print(sol.findMin([4, 5, 6, 7, 0, 1, 2])) # Output: 0
+print(sol.findMin([11, 13, 15, 17])) # Output: 11
+
